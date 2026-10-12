@@ -48,3 +48,5 @@ add_subdirectory(data_structures/associative/ordered_map)
 add_subdirectory(algebra)
 
 add_subdirectory(bit_manipulation)
+
+add_subdirectory(data_structures/heaps)

@@ -1,0 +1,4 @@
+add_library(data_structures_pairing_heap INTERFACE)
+target_include_directories(data_structures_pairing_heap INTERFACE include)
+target_compile_features(data_structures_pairing_heap INTERFACE cxx_std_23)
+add_library(data_structures::pairing_heap ALIAS data_structures_pairing_heap)

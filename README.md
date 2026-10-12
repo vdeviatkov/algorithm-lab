@@ -112,7 +112,7 @@ Fundamental algebraic, number-theory, and combinatorial algorithms commonly used
 | **Fundamentals** | Dynamic Array, Linked List, Stack, Queue, Deque |
 | **Associative** | ✅ [Hash Table (open addressing)](src/data_structures/associative/hash_table_oa), ✅ [Hash Table (chaining)](src/data_structures/associative/hash_table_chaining), ✅ [Ordered Map (AVL)](src/data_structures/associative/ordered_map) |
 | **Trees** | Binary Search Tree, AVL Tree, Red-Black Tree, Segment Tree (+ lazy propagation), ✅ [Fenwick tree (BIT)](src/data_structures/range_query/fenwick), ✅ [Trie](src/data_structures/trie), Treap / Implicit Treap |
-| **Heaps / Priority Queues** | Binary Heap, Fibonacci Heap, Pairing Heap |
+| **Heaps / Priority Queues** | ✅ [Binary Heap](src/data_structures/heaps/binary_heap), ✅ [Fibonacci Heap](src/data_structures/heaps/fibonacci_heap), ✅ [Pairing Heap](src/data_structures/heaps/pairing_heap) |
 | **Union-Find / DSU** | ✅ [Path compression + union by rank](src/data_structures/dsu/README.md) |
 | **Spatial Structures** | KD-Tree, Quadtree, R-Tree (optional, for advanced geometry) |
 | **Range Query Techniques** | ✅ [Sqrt (block) decomposition](src/data_structures/range_query/sqrt_decomposition), ✅ [Mo's algorithm (offline queries)](src/data_structures/range_query/mo), ✅ [RMQ (sparse table)](src/data_structures/range_query/sparse_table) |

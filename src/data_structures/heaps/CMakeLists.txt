@@ -1,0 +1,3 @@
+add_subdirectory(binary_heap)
+add_subdirectory(pairing_heap)
+add_subdirectory(fibonacci_heap)
