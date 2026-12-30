@@ -30,4 +30,26 @@ class FenwickTree {
     std::vector<int64_t> tree_;
 };
 
+// Zero-based, inclusive ranges. Weighted differences and intermediate sums must fit int64_t.
+class DualFenwickTree {
+  public:
+    DualFenwickTree() = default;
+    explicit DualFenwickTree(int n);
+    explicit DualFenwickTree(const std::vector<int64_t>& arr);
+
+    int size() const;
+    void assign(int n);
+
+    // Add delta to each element in the intersection of [l, r] and [0, size() - 1].
+    void range_add(int l, int r, int64_t delta);
+    int64_t prefix_sum(int r) const;
+    int64_t range_sum(int l, int r) const;
+
+  private:
+    void add_difference(int i, int64_t delta);
+
+    FenwickTree b1_; // D[i] = A[i] - A[i-1]
+    FenwickTree b2_; // i * D[i]
+};
+
 } // namespace ds::range_query::fenwick

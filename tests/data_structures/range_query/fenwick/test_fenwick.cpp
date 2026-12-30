@@ -5,6 +5,7 @@
 #include <vector>
 
 namespace {
+using ds::range_query::fenwick::DualFenwickTree;
 using ds::range_query::fenwick::FenwickTree;
 
 TEST(FenwickTree, Empty) {
@@ -102,6 +103,74 @@ TEST(FenwickTree, RandomAgainstNaive) {
                 }
             }
 
+            EXPECT_EQ(ft.range_sum(l, r), expected);
+        }
+    }
+}
+
+TEST(DualFenwickTree, OverlappingUpdates) {
+    DualFenwickTree ft({1, 2, 3, 4});
+    EXPECT_EQ(ft.range_sum(1, 2), 5);
+    ft.range_add(1, 3, 5);
+    ft.range_add(0, 1, -2);
+    EXPECT_EQ(ft.prefix_sum(2), 12);
+    EXPECT_EQ(ft.range_sum(1, 3), 22);
+    ft.range_add(2, 2, 5000000000LL);
+    EXPECT_EQ(ft.range_sum(2, 2), 5000000008LL);
+    EXPECT_EQ(ft.range_sum(3, 3), 9);
+}
+
+TEST(DualFenwickTree, EmptyClampingAndReset) {
+    DualFenwickTree ft;
+    ft.range_add(-1, 10, 5);
+    EXPECT_EQ(ft.prefix_sum(10), 0);
+
+    ft.assign(3);
+    ft.range_add(-5, 1, 4);
+    ft.range_add(1, 10, -1);
+    ft.range_add(2, 1, 100);
+    ft.range_add(-5, -1, 100);
+    ft.range_add(3, 5, 100);
+    EXPECT_EQ(ft.prefix_sum(-1), 0);
+    EXPECT_EQ(ft.range_sum(-10, 10), 6);
+    EXPECT_EQ(ft.range_sum(1, 1), 3);
+    EXPECT_EQ(ft.range_sum(2, 1), 0);
+    ft.assign(1);
+    EXPECT_EQ(ft.size(), 1);
+    EXPECT_EQ(ft.prefix_sum(0), 0);
+}
+
+TEST(DualFenwickTree, RandomAgainstNaive) {
+    constexpr int n = 73;
+    std::mt19937 rng(123456);
+    std::uniform_int_distribution<int> index(-10, n + 10);
+    std::uniform_int_distribution<int> value(-1000, 1000);
+    std::vector<int64_t> a(n);
+    for (auto& x : a) {
+        x = value(rng);
+    }
+    DualFenwickTree ft(a);
+    for (int op = 0; op < 2000; ++op) {
+        int l = index(rng);
+        int r = index(rng);
+        if (l > r) {
+            std::swap(l, r);
+        }
+        if (op % 2 == 0) {
+            const auto delta = value(rng);
+            ft.range_add(l, r, delta);
+            for (int i = 0; i < n; ++i) {
+                if (l <= i && i <= r) {
+                    a[i] += delta;
+                }
+            }
+        } else {
+            int64_t expected = 0;
+            for (int i = 0; i < n; ++i) {
+                if (l <= i && i <= r) {
+                    expected += a[i];
+                }
+            }
             EXPECT_EQ(ft.range_sum(l, r), expected);
         }
     }

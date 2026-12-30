@@ -44,6 +44,46 @@ This repo’s range-query structures tend to be defensive:
 
 ---
 
+## Dual Fenwick tree (2-BIT)
+
+Use `DualFenwickTree` to add a value to every element of an inclusive range.
+Both updates and sum queries take $O(\log N)$ time and the two trees use $O(N)$ space.
+
+```cpp
+#include <data_structures/range_query/fenwick/fenwick.h>
+
+ds::range_query::fenwick::DualFenwickTree ft({1, 2, 3, 4});
+ft.range_add(1, 3, 5);        // [1, 7, 8, 9]
+ft.range_add(0, 1, -2);       // [-1, 5, 8, 9]
+auto p = ft.prefix_sum(2);    // 12
+auto s = ft.range_sum(1, 3);  // 22
+```
+
+Indices start at zero. Updates and queries clip ranges to the array bounds.
+Empty ranges leave the tree unchanged and sum to zero. Constructing from a
+vector takes $O(N \log N)$. Use `DualFenwickTree(n)` or `assign(n)` to start
+with $n$ zeros in $O(N)$ time.
+
+### Why two trees work
+
+Let $D[i] = A[i] - A[i-1]$ with $A[-1] = 0$. Adding $v$ to $[l,r]$
+changes only two differences. Add $v$ at $l$ and subtract $v$ at $r+1$
+if that index exists.
+
+Store $D[i]$ in $B_1$ and $iD[i]$ in $B_2$. Each difference appears
+$r-i+1$ times in the prefix sum through $r$, so
+
+$$
+P(r) = \sum_{i=0}^{r}(r+1-i)D[i]
+     = (r+1)\,\mathrm{prefix}(B_1,r) - \mathrm{prefix}(B_2,r).
+$$
+
+The sum over $[l,r]$ is $P(r)-P(l-1)$ with $P(-1)=0$.
+All intermediate values, including weighted differences and products,
+must fit in `int64_t`.
+
+---
+
 ## How it works (intuition)
 
 This implementation uses the common **0-based Fenwick variant**.
